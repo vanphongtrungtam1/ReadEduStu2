@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="B1 reading practice on education with a 30-minute timer and instant answer checking." />
+  <title>B1 Reading - Education</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logos" aria-label="Language Center logos">
+        <img class="brand-logo" src="logo-cfl.jpg" alt="CFL logo" />
+        <img class="brand-logo" src="logo-35-years.jpg" alt="35 years logo" />
+      </div>
+      <div>
+        <h1>B1 Reading - Education</h1>
+        <p>2 passages • 20 questions • 30 minutes</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="guideBtn" class="ghost-btn small-btn" type="button">Guide</button>
+      <button id="resetAllBtn" class="ghost-btn small-btn reset-top-btn" type="button">Reset all</button>
+      <div class="exam-card timer-card" aria-live="polite">
+        <span class="timer-label">Exam timer</span>
+        <strong id="timerDisplay">30:00</strong>
+        <button id="startPauseBtn" class="ghost-btn small-btn" type="button">Start</button>
+        <button id="resetTimerBtn" class="ghost-btn small-btn" type="button">Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="passage-tabs" id="passageTabs" aria-label="Passage selector"></nav>
+
+  <main class="workspace">
+    <section class="reading-pane" aria-label="Reading passage">
+      <div class="pane-toolbar sticky-toolbar">
+        <div>
+          <p class="label">Reading passage</p>
+          <h2 id="passageTitle">Passage 1</h2>
+        </div>
+        <div class="tool-buttons" aria-label="Reading tools">
+          <button id="highlightToggle" class="tool-btn" type="button" title="Select a sentence to highlight it">Highlight: Off</button>
+          <button id="clearHighlightsBtn" class="tool-btn" type="button">Clear highlights</button>
+          <span class="tool-divider" aria-hidden="true"></span>
+          <button id="readingFontMinusBtn" class="tool-btn font-tool" type="button" aria-label="Decrease passage text size">A−</button>
+          <button id="readingFontResetBtn" class="tool-btn font-tool" type="button" aria-label="Reset passage text size">A</button>
+          <button id="readingFontPlusBtn" class="tool-btn font-tool" type="button" aria-label="Increase passage text size">A+</button>
+        </div>
+      </div>
+
+      <div class="reading-help">
+        <strong>Highlight tool:</strong> turn it on, then select a sentence in the passage to mark it for review.
+      </div>
+
+      <article id="passageText" class="passage-text"></article>
+    </section>
+
+    <aside class="question-pane" aria-label="Questions">
+      <div class="question-status">
+        <span id="answeredCount">0/10 answered</span>
+        <span id="scoreText">Score: --</span>
+      </div>
+
+      <div class="question-toolbar">
+        <div class="question-navigation">
+          <button id="prevPassageBtn" class="ghost-btn" type="button">← Previous</button>
+          <button id="nextPassageBtn" class="ghost-btn" type="button">Next →</button>
+        </div>
+
+        <div class="question-font-controls" aria-label="Question text size controls">
+          <span>Question size</span>
+          <button id="questionFontMinusBtn" class="tool-btn font-tool" type="button" aria-label="Decrease question text size">A−</button>
+          <button id="questionFontResetBtn" class="tool-btn font-tool" type="button" aria-label="Reset question text size">A</button>
+          <button id="questionFontPlusBtn" class="tool-btn font-tool" type="button" aria-label="Increase question text size">A+</button>
+        </div>
+      </div>
+
+      <form id="questionForm" class="questions"></form>
+
+      <div class="submit-bar">
+        <button id="checkBtn" type="button" class="primary-btn">Check this passage</button>
+      </div>
+      <div id="resultBox" class="result-box" aria-live="polite" hidden></div>
+    </aside>
+  </main>
+
+  <dialog id="guideDialog" class="guide-dialog">
+    <div class="dialog-header">
+      <h2>Reading Guide</h2>
+      <button id="closeGuideBtn" class="icon-btn" type="button" aria-label="Close guide">×</button>
+    </div>
+    <div class="guide-content">
+      <h3>How to use the practice</h3>
+      <ol>
+        <li>Start the 30-minute timer.</li>
+        <li>Read each passage and answer the questions in the order shown.</li>
+        <li>Select <strong>Check this passage</strong> to see only whether your chosen options are correct or incorrect.</li>
+      </ol>
+      <p>Questions are arranged according to the order in which their supporting information appears in each passage. Overall main-idea and purpose questions appear near the end.</p>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
